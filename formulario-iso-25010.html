@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulário de contato demonstrando ISO/IEC 25010">
+    <title>Formulário com ISO/IEC 25010 - Aula Prática</title>
+    <style>
+        /* ===== ESTÉTICA DA INTERFACE (User Interface Aesthetics) ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px 15px 0 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        /* ===== RECONHECIBILIDADE DA ADEQUAÇÃO (Appropriateness Recognizability) ===== */
+        .info-panel {
+            background: #f0f4ff;
+            padding: 20px;
+            border-left: 5px solid #667eea;
+            margin-bottom: 20px;
+        }
+
+        .info-panel h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            background: white;
+            padding: 30px;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ===== APRENDIBILIDADE (Learnability) ===== */
+        .form-section {
+            background: #f8f9ff;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .form-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ===== OPERACIONALIDADE (Operability) ===== */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+
+        /* ===== ACESSIBILIDADE (Accessibility) ===== */
+        .required {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        /* Estados visuais claros para OPERACIONALIDADE */
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input:valid {
+            border-color: #27ae60;
+        }
+
+        .form-group input:invalid:not(:placeholder-shown) {
+            border-color: #e74c3c;
+        }
+
+        /* ===== PROTEÇÃO CONTRA ERROS (User Error Protection) ===== */
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+            padding: 8px;
+            background: #ffe6e6;
+            border-radius: 5px;
+            border-left: 3px solid #e74c3c;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #28a745;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* ===== FUNCIONALIDADE (Functionality) ===== */
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        /* Botão desabilitado para PROTEÇÃO CONTRA ERROS */
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* ===== CONFIABILIDADE (Reliability) ===== */
+        .messages-section {
+            background: #f8f9ff;
+            padding: 30px;
+            border-radius: 15px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .messages-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .message-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #667eea;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+
+        .message-name {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .message-date {
+            font-size: 0.85em;
+            color: #999;
+        }
+
+        .message-email {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .message-text {
+            color: #333;
+            padding: 10px;
+            background: #f8f9ff;
+            border-radius: 5px;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+            padding: 6px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .btn-delete:hover {
+            background: #c0392b;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        /* ===== MANUTENIBILIDADE (Maintainability) ===== */
+        .stats {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .stats-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stats-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* ===== EFICIÊNCIA DE DESEMPENHO (Performance Efficiency) ===== */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ===== PORTABILIDADE & COMPATIBILIDADE ===== */
+        @media (max-width: 968px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Indicador de caracteres para OPERACIONALIDADE */
+        .char-counter {
+            text-align: right;
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .char-counter.warning {
+            color: #e74c3c;
+        }
+
+        /* ===== SEGURANÇA (Security) ===== */
+        .security-info {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        /* Tooltips para APRENDIBILIDADE */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.85em;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Regras ISO aplicadas - painel explicativo */
+        .iso-rules {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .iso-rules h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .rule-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9ff;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .rule-item strong {
+            color: #667eea;
+        }
+
+        .rule-category {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- RECONHECIBILIDADE DA ADEQUAÇÃO -->
+        <div class="header">
+            <h1>📋 Formulário de Contato - ISO/IEC 25010</h1>
+            <p>Exemplo prático de aplicação das normas de qualidade de software</p>
+        </div>
+
+        <div class="info-panel">
+            <h3>🎯 Objetivo desta Aula Prática</h3>
+            <p>Este formulário demonstra <strong>na prática</strong> como aplicar as características de qualidade da ISO/IEC 25010. Observe cada detalhe: validações, mensagens, design, acessibilidade e funcionalidades!</p>
+        </div>
+
+        <div class="main-content">
+            <!-- FORMULÁRIO -->
+            <div class="form-section">
+                <h2>✍️ Enviar Mensagem</h2>
+                
+                <div class="success-message" id="successMessage">
+                    ✅ Mensagem salva com sucesso no localStorage!
+                </div>
+
+                <form id="contactForm" novalidate>
+                    <!-- Campo Nome -->
+                    <div class="form-group">
+                        <label for="name">
+                            Nome Completo <span class="required">*</span>
+                            <span class="tooltip">ℹ️
+                                <span class="tooltiptext">Digite seu nome completo para identificação</span>
+                            </span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            required 
+                            minlength="3"
+                            maxlength="100"
+                            placeholder="Ex: João Silva"
+                            aria-describedby="nameError"
+                            autocomplete="name"
+                        >
+                        <div class="error-message" id="nameError" role="alert"></div>
+                    </div>
+
+                    <!-- Campo Email -->
+                    <div class="form-group">
+                        <label for="email">
+                            E-mail <span class="required">*</span>
+                            <span class="tooltip">ℹ️
+                                <span class="tooltiptext">Digite um e-mail válido para contato</span>
+                            </span>
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required 
+                            placeholder="Ex: joao@email.com"
+                            aria-describedby="emailError"
+                            autocomplete="email"
+                        >
+                        <div class="error-message" id="emailError" role="alert"></div>
+                    </div>
+
+                    <!-- Campo Mensagem -->
+                    <div class="form-group">
+                        <label for="message">
+                            Mensagem <span class="required">*</span>
+                            <span class="tooltip">ℹ️
+                                <span class="tooltiptext">Escreva sua mensagem (mínimo 10 caracteres)</span>
+                            </span>
+                        </label>
+                        <textarea 
+                            id="message" 
+                            name="message" 
+                            rows="5" 
+                            required
+                            minlength="10"
+                            maxlength="500"
+                            placeholder="Digite sua mensagem aqui..."
+                            aria-describedby="messageError"
+                        ></textarea>
+                        <div class="char-counter" id="charCounter">0 / 500 caracteres</div>
+                        <div class="error-message" id="messageError" role="alert"></div>
+                    </div>
+
+                    <!-- Ações do formulário -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="submitBtn">
+                            📤 Enviar Mensagem
+                        </button>
+                        <button type="reset" class="btn-secondary">
+                            🔄 Limpar
+                        </button>
+                    </div>
+                </form>
+
+                <!-- SEGURANÇA -->
+                <div class="security-info">
+                    🔒 <strong>Segurança:</strong> Seus dados são salvos localmente no seu navegador (localStorage) e não são enviados para nenhum servidor.
+                </div>
+            </div>
+
+            <!-- LISTA DE MENSAGENS -->
+            <div class="messages-section">
+                <h2>📬 Mensagens Salvas</h2>
+                
+                <div class="stats">
+                    <div class="stats-number" id="messageCount">0</div>
+                    <div class="stats-label">mensagens armazenadas</div>
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Carregando mensagens...</p>
+                </div>
+
+                <div id="messagesList">
+                    <div class="empty-state">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                        <p>Nenhuma mensagem salva ainda</p>
+                        <p style="font-size: 0.9em;">Envie sua primeira mensagem!</p>
+                    </div>
+                </div>
+
+                <button class="btn-secondary" id="clearAllBtn" style="width: 100%; margin-top: 20px;" onclick="confirmClearAll()">
+                    🗑️ Limpar Todas as Mensagens
+                </button>
+            </div>
+        </div>
+
+        <!-- PAINEL DE REGRAS ISO APLICADAS -->
+        <div class="iso-rules">
+            <h2>📊 Características ISO/IEC 25010 Aplicadas Neste Formulário</h2>
+            
+            <div class="rule-category">🎯 Modelo de Qualidade de Produto</div>
+            
+            <div class="rule-item">
+                <strong>1. Funcionalidade:</strong> Validação completa de dados, salvamento em localStorage, listagem e exclusão de mensagens.
+            </div>
+            
+            <div class="rule-item">
+                <strong>2. Confiabilidade:</strong> Tratamento de erros, recuperação de dados do localStorage, validação antes de processar.
+            </div>
+            
+            <div class="rule-item">
+                <strong>3. Usabilidade:</strong> Ver os 6 critérios detalhados abaixo.
+            </div>
+            
+            <div class="rule-item">
+                <strong>4. Eficiência de Desempenho:</strong> Loading spinner, otimização de renderização, contador de caracteres em tempo real.
+            </div>
+            
+            <div class="rule-item">
+                <strong>5. Compatibilidade:</strong> Design responsivo, funciona em diferentes navegadores e dispositivos.
+            </div>
+            
+            <div class="rule-item">
+                <strong>6. Segurança:</strong> Validação de entrada, sanitização de dados, informação clara sobre armazenamento local.
+            </div>
+            
+            <div class="rule-item">
+                <strong>7. Manutenibilidade:</strong> Código comentado, estrutura clara, funções separadas por responsabilidade.
+            </div>
+            
+            <div class="rule-item">
+                <strong>8. Portabilidade:</strong> HTML5 padrão, localStorage API, sem dependências externas.
+            </div>
+
+            <div class="rule-category">🎨 Critérios de Usabilidade Detalhados</div>
+            
+            <div class="rule-item">
+                <strong>1. Reconhecibilidade da Adequação:</strong> Título claro, descrição do objetivo, ícones representativos.
+            </div>
+            
+            <div class="rule-item">
+                <strong>2. Aprendibilidade:</strong> Placeholders nos campos, tooltips informativos, labels descritivos.
+            </div>
+            
+            <div class="rule-item">
+                <strong>3. Operacionalidade:</strong> Botões claros, feedback visual nos campos, contador de caracteres.
+            </div>
+            
+            <div class="rule-item">
+                <strong>4. Proteção contra Erros:</strong> Validação em tempo real, mensagens de erro específicas, confirmação antes de limpar tudo.
+            </div>
+            
+            <div class="rule-item">
+                <strong>5. Estética da Interface:</strong> Design moderno, gradientes, cores harmoniosas, animações suaves.
+            </div>
+            
+            <div class="rule-item">
+                <strong>6. Acessibilidade:</strong> Labels associados aos inputs, ARIA roles, navegação por teclado, alto contraste.
+            </div>
+
+            <div class="rule-category">👥 Modelo de Qualidade em Uso</div>
+            
+            <div class="rule-item">
+                <strong>1. Eficácia:</strong> Usuário consegue enviar e visualizar mensagens com sucesso.
+            </div>
+            
+            <div class="rule-item">
+                <strong>2. Eficiência:</strong> Processo rápido e direto, sem etapas desnecessárias.
+            </div>
+            
+            <div class="rule-item">
+                <strong>3. Satisfação:</strong> Interface agradável, feedback positivo, animações suaves.
+            </div>
+            
+            <div class="rule-item">
+                <strong>4. Segurança:</strong> Dados seguros no localStorage, sem risco de perda não intencional (confirmação).
+            </div>
+            
+            <div class="rule-item">
+                <strong>5. Cobertura de Contexto:</strong> Funciona offline, responsivo para diferentes dispositivos.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== FUNCIONALIDADE & CONFIABILIDADE =====
+        
+        // Constantes para localStorage
+        const STORAGE_KEY = 'contactMessages';
+
+        // Função para obter mensagens do localStorage
+        function getMessages() {
+            try {
+                const messages = localStorage.getItem(STORAGE_KEY);
+                return messages ? JSON.parse(messages) : [];
+            } catch (error) {
+                console.error('Erro ao ler do localStorage:', error);
+                return [];
+            }
+        }
+
+        // Função para salvar mensagens no localStorage
+        function saveMessages(messages) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+                return true;
+            } catch (error) {
+                console.error('Erro ao salvar no localStorage:', error);
+                alert('Erro ao salvar mensagem. Verifique o espaço disponível.');
+                return false;
+            }
+        }
+
+        // ===== PROTEÇÃO CONTRA ERROS (User Error Protection) =====
+        
+        // Validação em tempo real do nome
+        document.getElementById('name').addEventListener('input', function(e) {
+            const value = e.target.value;
+            const errorDiv = document.getElementById('nameError');
+            
+            if (value.length === 0) {
+                showError(errorDiv, '');
+            } else if (value.length < 3) {
+                showError(errorDiv, 'O nome deve ter pelo menos 3 caracteres');
+            } else if (value.length > 100) {
+                showError(errorDiv, 'O nome não pode ter mais de 100 caracteres');
+            } else {
+                hideError(errorDiv);
+            }
+        });
+
+        // Validação em tempo real do email
+        document.getElementById('email').addEventListener('input', function(e) {
+            const value = e.target.value;
+            const errorDiv = document.getElementById('emailError');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (value.length === 0) {
+                showError(errorDiv, '');
+            } else if (!emailRegex.test(value)) {
+                showError(errorDiv, 'Digite um e-mail válido (ex: nome@email.com)');
+            } else {
+                hideError(errorDiv);
+            }
+        });
+
+        // ===== OPERACIONALIDADE (Operability) =====
+        
+        // Contador de caracteres da mensagem
+        document.getElementById('message').addEventListener('input', function(e) {
+            const value = e.target.value;
+            const counter = document.getElementById('charCounter');
+            const errorDiv = document.getElementById('messageError');
+            const length = value.length;
+            const maxLength = 500;
+            
+            counter.textContent = `${length} / ${maxLength} caracteres`;
+            
+            // Alerta visual quando próximo do limite
+            if (length > maxLength * 0.9) {
+                counter.classList.add('warning');
+            } else {
+                counter.classList.remove('warning');
+            }
+            
+            // Validação
+            if (length === 0) {
+                showError(errorDiv, '');
+            } else if (length < 10) {
+                showError(errorDiv, 'A mensagem deve ter pelo menos 10 caracteres');
+            } else if (length > maxLength) {
+                showError(errorDiv, 'A mensagem excedeu o limite de 500 caracteres');
+            } else {
+                hideError(errorDiv);
+            }
+        });
+
+        // Funções auxiliares para mostrar/ocultar erros
+        function showError(element, message) {
+            element.textContent = message;
+            if (message) {
+                element.classList.add('show');
+            } else {
+                element.classList.remove('show');
+            }
+        }
+
+        function hideError(element) {
+            element.classList.remove('show');
+            element.textContent = '';
+        }
+
+        // ===== FUNCIONALIDADE - Envio do formulário =====
+        
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validação completa antes de enviar
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            let isValid = true;
+            
+            // Validar nome
+            if (name.length < 3) {
+                showError(document.getElementById('nameError'), 'Nome muito curto (mínimo 3 caracteres)');
+                isValid = false;
+            }
+            
+            // Validar email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showError(document.getElementById('emailError'), 'E-mail inválido');
+                isValid = false;
+            }
+            
+            // Validar mensagem
+            if (message.length < 10) {
+                showError(document.getElementById('messageError'), 'Mensagem muito curta (mínimo 10 caracteres)');
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                return;
+            }
+            
+            // ===== EFICIÊNCIA DE DESEMPENHO =====
+            // Simular processamento com loading
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Salvando...';
+            
+            setTimeout(() => {
+                // Criar objeto da mensagem
+                const newMessage = {
+                    id: Date.now(),
+                    name: name,
+                    email: email,
+                    message: message,
+                    date: new Date().toLocaleString('pt-BR')
+                };
+                
+                // Salvar no localStorage
+                const messages = getMessages();
+                messages.push(newMessage);
+                
+                if (saveMessages(messages)) {
+                    // Mostrar mensagem de sucesso
+                    const successMsg = document.getElementById('successMessage');
+                    successMsg.classList.add('show');
+                    
+                    // Limpar formulário
+                    document.getElementById('contactForm').reset();
+                    document.getElementById('charCounter').textContent = '0 / 500 caracteres';
+                    
+                    // Atualizar lista
+                    renderMessages();
+                    
+                    // Ocultar mensagem de sucesso após 3 segundos
+                    setTimeout(() => {
+                        successMsg.classList.remove('show');
+                    }, 3000);
+                }
+                
+                // Reabilitar botão
+                submitBtn.disabled = false;
+                submitBtn.textContent = '📤 Enviar Mensagem';
+            }, 500);
+        });
+
+        // ===== CONFIABILIDADE - Renderização das mensagens =====
+        
+        function renderMessages() {
+            const messagesList = document.getElementById('messagesList');
+            const messageCount = document.getElementById('messageCount');
+            const messages = getMessages();
+            
+            messageCount.textContent = messages.length;
+            
+            if (messages.length === 0) {
+                messagesList.innerHTML = `
+                    <div class="empty-state">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                        <p>Nenhuma mensagem salva ainda</p>
+                        <p style="font-size: 0.9em;">Envie sua primeira mensagem!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Renderizar mensagens (mais recentes primeiro)
+            const messagesHtml = messages
+                .reverse()
+                .map(msg => `
+                    <div class="message-card">
+                        <div class="message-header">
+                            <div class="message-name">${escapeHtml(msg.name)}</div>
+                            <div class="message-date">${msg.date}</div>
+                        </div>
+                        <div class="message-email">📧 ${escapeHtml(msg.email)}</div>
+                        <div class="message-text">${escapeHtml(msg.message)}</div>
+                        <div class="message-actions">
+                            <button class="btn-delete" onclick="deleteMessage(${msg.id})">
+                                🗑️ Excluir
+                            </button>
+                        </div>
+                    </div>
+                `)
+                .join('');
+            
+            messagesList.innerHTML = messagesHtml;
+        }
+
+        // ===== SEGURANÇA - Escape HTML para prevenir XSS =====
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ===== FUNCIONALIDADE - Excluir mensagem individual =====
+        function deleteMessage(id) {
+            if (confirm('Tem certeza que deseja excluir esta mensagem?')) {
+                let messages = getMessages();
+                messages = messages.filter(msg => msg.id !== id);
+                saveMessages(messages);
+                renderMessages();
+            }
+        }
+
+        // ===== PROTEÇÃO CONTRA ERROS - Confirmação antes de limpar tudo =====
+        function confirmClearAll() {
+            const messages = getMessages();
+            
+            if (messages.length === 0) {
+                alert('Não há mensagens para excluir.');
+                return;
+            }
+            
+            const confirmation = confirm(
+                `⚠️ ATENÇÃO!\n\nVocê está prestes a excluir ${messages.length} mensagem(ns).\n\nEsta ação não pode ser desfeita. Deseja continuar?`
+            );
+            
+            if (confirmation) {
+                // Segunda confirmação para ação crítica
+                const finalConfirmation = confirm(
+                    'Confirma DEFINITIVAMENTE a exclusão de todas as mensagens?'
+                );
+                
+                if (finalConfirmation) {
+                    localStorage.removeItem(STORAGE_KEY);
+                    renderMessages();
+                    alert('✅ Todas as mensagens foram excluídas com sucesso!');
+                }
+            }
+        }
+
+        // ===== INICIALIZAÇÃO =====
+        
+        // Simular loading ao carregar a página
+        window.addEventListener('DOMContentLoaded', function() {
+            const loading = document.getElementById('loading');
+            loading.classList.add('show');
+            
+            setTimeout(() => {
+                loading.classList.remove('show');
+                renderMessages();
+            }, 800);
+        });
+
+        // ===== ACESSIBILIDADE - Atalhos de teclado =====
+        
+        document.addEventListener('keydown', function(e) {
+            // Ctrl/Cmd + Enter para enviar formulário
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                document.getElementById('contactForm').dispatchEvent(new Event('submit'));
+            }
+            
+            // Esc para limpar formulário
+            if (e.key === 'Escape') {
+                if (confirm('Deseja limpar o formulário?')) {
+                    document.getElementById('contactForm').reset();
+                    document.getElementById('charCounter').textContent = '0 / 500 caracteres';
+                }
+            }
+        });
+
+        // Log para MANUTENIBILIDADE
+        console.log('%c📊 ISO/IEC 25010 - Formulário Educacional', 'color: #667eea; font-size: 16px; font-weight: bold;');
+        console.log('Este formulário demonstra as características de qualidade de software.');
+        console.log('Atalhos: Ctrl+Enter para enviar | Esc para limpar');
+    </script>
+</body>
+</html>
